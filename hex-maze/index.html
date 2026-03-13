@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ヘックス迷路（六角形）</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🐝 ハチの巣 ヘックス迷路 🍯</h1>
+            <div class="controls-hint">
+                <p><strong>操作方法:</strong> キーボードの <strong>Q, W, E, A, S, D</strong> で6方向に移動します。<br>
+                ミツバチ(🐝)を動かしてハチミツ(🍯)を目指そう！</p>
+                <div class="keys-layout">
+                    <div class="key-row"><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd></div>
+                    <div class="key-row"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+                </div>
+            </div>
+            <button id="restart-btn" class="btn">新しい迷路を作る</button>
+        </header>
+        
+        <main>
+            <div class="canvas-wrapper">
+                <canvas id="maze-canvas"></canvas>
+            </div>
+        </main>
+        
+        <div id="win-overlay" class="hidden">
+            <div class="win-box">
+                <h2>ゴール！！🎉</h2>
+                <p>おめでとうございます！ハチミツにたどり着いた！</p>
+                <button id="play-again-btn" class="btn primary">もう一度遊ぶ</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

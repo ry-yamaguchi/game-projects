@@ -1,0 +1,190 @@
+:root {
+    --bg-color: #a0eaff;
+    --board-bg: rgba(255, 255, 255, 0.7);
+    --wall-color: #8bb7cc;
+    --text-color: #2c4c5b;
+    --grid-size: 10;
+    --cell-size: clamp(30px, 8vmin, 60px);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+    background: linear-gradient(135deg, #e0f7fa 0%, #80deea 100%);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    background: var(--board-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    position: relative;
+    max-width: 95vw;
+}
+
+header {
+    margin-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: #007bb5;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+}
+
+.stats {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    display: inline-block;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.instructions {
+    font-size: 0.9rem;
+    color: #546e7a;
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-size), var(--cell-size));
+    grid-template-rows: repeat(var(--grid-size), var(--cell-size));
+    gap: 2px;
+    background-color: var(--wall-color);
+    border: 4px solid var(--wall-color);
+    border-radius: 10px;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: calc(var(--cell-size) * 0.7);
+    background-color: white;
+    user-select: none;
+    transition: transform 0.1s ease-in-out;
+}
+
+.cell.wall {
+    background-color: #b0bec5;
+    background-image: linear-gradient(45deg, #90a4ae 25%, transparent 25%, transparent 75%, #90a4ae 75%, #90a4ae), 
+                      linear-gradient(45deg, #90a4ae 25%, transparent 25%, transparent 75%, #90a4ae 75%, #90a4ae);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+}
+
+.cell.penguin {
+    z-index: 10;
+    animation: waddle 0.5s infinite alternate;
+}
+
+@keyframes waddle {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-4px) rotate(5deg); }
+}
+
+.cell.fish {
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px) scale(1.1); }
+}
+
+.cell.goal {
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+/* Modal / Overlay */
+#message-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+#message-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.message-box {
+    background: white;
+    padding: 2rem 3rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transform: scale(1);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#message-overlay.hidden .message-box {
+    transform: scale(0.8);
+}
+
+.message-box h2 {
+    color: #ff9800;
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.message-box p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+button {
+    background: linear-gradient(to right, #4caf50, #8bc34a);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    font-size: 1.1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+}

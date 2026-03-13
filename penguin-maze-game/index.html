@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ペンギン迷路ゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🐧 ペンギン迷路 🐧</h1>
+            <div class="stats">
+                <span class="score-board">🐟 集めた魚: <span id="score">0</span></span>
+            </div>
+            <p class="instructions">矢印キー（または WASD）で移動して、魚を集めてゴール（🏁）を目指そう！</p>
+        </header>
+
+        <main id="game-board"></main>
+
+        <div id="message-overlay" class="hidden">
+            <div class="message-box">
+                <h2 id="end-title">ゲームクリア！🎉</h2>
+                <p id="end-score">集めた魚: 0匹</p>
+                <button id="restart-btn">もう一度遊ぶ</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
